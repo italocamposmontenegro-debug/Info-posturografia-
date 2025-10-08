@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Posturografía Accesible e IA — Infografía (Fondo Blanco)</title>
+  <meta name="description" content="Infografía web: Posturografía accesible con Wii Balance Board, BrainBLoX e IA para análisis del COP." />
+  <style>
+    :root{
+      --black:#111111;
+      --text:#1c1c1c;
+      --white:#ffffff;
+      --gold:#b8860b;      /* dorado sobrio */
+      --gold-2:#d4af37;    /* dorado clásico */
+      --muted:#555555;
+      --soft:#f6f7f9;
+      --soft-gold:#fff8e1;
+      --border:#e5e7eb;
+      --radius:16px;
+      --shadow: 0 10px 30px rgba(0,0,0,.08);
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{
+      font-family: -apple-system, BlinkMacSystemFont,'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+      background: var(--white);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x:hidden;
+    }
+    .container{max-width:1200px;margin:0 auto;padding:24px}
+    header{
+      background: var(--white);
+      border:1px solid var(--border);
+      padding:36px;
+      border-radius: var(--radius);
+      margin-bottom:24px;
+      box-shadow: var(--shadow);
+      text-align:center;
+      position:relative;
+    }
+    .author-chip{
+      position:absolute; inset:auto 16px 16px auto;
+      background: var(--soft);
+      border:1px solid var(--border);
+      color: var(--text);
+      padding:8px 12px;
+      border-radius:999px;
+      font-size:.9rem;
+      display:flex; gap:8px; align-items:center;
+    }
+    .author-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px rgba(184,134,11,.2)}
+    h1{
+      font-size: clamp(2rem, 2.2vw + 1rem, 2.8rem);
+      letter-spacing:.2px;
+      margin-bottom:8px;
+      font-weight:800;
+      color: var(--black);
+    }
+    .subtitle{
+      color: var(--muted);
+      font-size: clamp(1.05rem, .6vw + .8rem, 1.2rem);
+      margin-bottom: 16px;
+    }
+    .intro-text{
+      background: var(--soft);
+      border-left:4px solid var(--gold);
+      padding: 16px 18px;
+      border-radius: 10px;
+      margin-top: 12px;
+      color: var(--text);
+      text-align: left;
+    }
+    .stat{
+      display:inline-block;
+      background: var(--gold-2);
+      color:#111;
+      padding:6px 10px;
+      border-radius:999px;
+      font-weight:700;
+      margin:0 2px;
+    }
+    .section{
+      background: var(--white);
+      border:1px solid var(--border);
+      padding:28px;
+      margin-bottom:18px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .section:hover{ transform: translateY(-2px); box-shadow: 0 14px 36px rgba(0,0,0,.10); border-color:#dcdfe4; }
+    .section-header{display:flex;align-items:center;margin-bottom:14px;cursor:pointer;gap:12px}
+    .section-number{
+      background: var(--gold-2);
+      color:#111;
+      width:44px;height:44px;border-radius:50%;
+      display:grid;place-items:center;
+      font-size:1.05rem;font-weight:900; flex-shrink:0;
+      box-shadow: inset 0 0 0 2px rgba(0,0,0,.08);
+    }
+    .section-title{
+      color: var(--black);
+      font-size: clamp(1.15rem, .7vw + 1rem, 1.45rem);
+      font-weight:750;
+    }
+    .expand-icon{margin-left:auto;font-size:1.25rem;color:var(--gold);transition: transform .25s ease}
+    .expand-icon.rotated{ transform: rotate(180deg) }
+    .interactive-toggle{user-select:none}
+    .collapsible-content{max-height:0;overflow:hidden;transition:max-height .45s ease}
+    .collapsible-content.active{max-height:2000px}
+    .subsection{
+      background: var(--soft);
+      padding:18px;
+      margin:14px 0;
+      border-radius:12px;
+      border:1px solid var(--border);
+    }
+    .subsection h3{
+      color: var(--gold);
+      font-size:1.05rem; margin-bottom:8px;
+    }
+    table{width:100%;border-collapse:collapse;margin:14px 0;background:transparent;border-radius:10px;overflow:hidden}
+    th{
+      background: #fafafa;
+      color: var(--black);
+      padding:12px;text-align:left;font-weight:750;border-bottom:1px solid var(--border)
+    }
+    td{
+      padding:12px;border-bottom:1px solid var(--border);color:var(--text)
+    }
+    tr:hover td{ background: #fcfcfc }
+    .highlight-box{
+      background: var(--soft-gold);
+      border:1px solid #ffe8a3;
+      padding:14px;border-radius:10px;margin:12px 0;color:#3b3b3b
+    }
+    .key-point{
+      background: #fff7db;
+      border-left:4px solid var(--gold);
+      padding:12px;border-radius:10px;margin:10px 0;color:#333
+    }
+    ul{list-style:none;padding-left:0}
+    ul li{padding:8px 0;padding-left:24px;position:relative}
+    ul li:before{content:"▸";color:var(--gold);font-weight:900;position:absolute;left:0}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0}
+    .card{
+      background: var(--soft);
+      padding:16px;border-radius:12px;
+      border:1px solid var(--border);
+      transition: all .2s ease
+    }
+    .card:hover{ border-color:#d9dbe1; box-shadow: 0 8px 24px rgba(0,0,0,.06) }
+    .badge{
+      display:inline-block;
+      background: var(--gold-2);
+      color:#111; padding:3px 10px;border-radius:999px;font-size:.85em;font-weight:800;margin: 0 4px 0 0
+    }
+    strong{color: var(--black); font-weight:800}
+    .footer{
+      background: var(--white);
+      border:1px solid var(--border);
+      padding:22px;border-radius: var(--radius);
+      text-align:center;margin-top:18px;
+      box-shadow: var(--shadow);
+      color:#4a4a4a
+    }
+    .footer .brand{font-weight:800;font-size:1.05rem;letter-spacing:.2px;color:var(--gold)}
+    .author-line{margin-top:8px; font-size:.95rem; color:#333}
+    @media (max-width: 768px){
+      .container{padding:16px}
+      header, .section{padding:20px}
+      .grid-2{grid-template-columns:1fr}
+      .author-chip{position:static;display:inline-flex;margin-top:10px}
+    }
+    .interactive-toggle:focus-visible, a:focus-visible, button:focus-visible{
+      outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="author-chip" aria-label="Autor de la infografía">
+        <span class="author-dot" aria-hidden="true"></span>
+        <span><strong>Autor:</strong> Italo Campos Montenegro — Académico UVM</span>
+      </div>
+      <h1>Posturografía Accesible e Inteligencia Artificial</h1>
+      <div class="subtitle">El COP como biomarcador cuantitativo para la prevención de caídas</div>
+      <div class="intro-text">
+        <p>
+          Las caídas en adultos mayores son un problema de salud pública mayor, afectando al
+          <span class="stat">~30% de las personas ≥65 años anualmente</span>.
+          La evaluación tradicional tiene limitaciones en su poder predictivo.
+          El análisis objetivo del Centro de Presión (COP) ofrece un biomarcador clave para evaluar la estabilidad postural.
+        </p>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="section-header interactive-toggle" onclick="toggleSection('section1')" tabindex="0" role="button" aria-expanded="true" aria-controls="section1">
+        <div class="section-number">1</div>
+        <div class="section-title">Tecnología del Center of Pressure (COP)</div>
+        <span class="expand-icon rotated" id="icon1">▼</span>
+      </div>
+      <div class="collapsible-content active" id="section1">
+        <div class="highlight-box">
+          <p><strong>El Centro de Presión (COP)</strong> es el punto de aplicación de la resultante de las fuerzas de reacción en la base de apoyo durante la postura de pie. Su movimiento continuo se conoce como <em>sway postural</em> u oscilación corporal.</p>
+        </div>
+        <div class="subsection">
+          <h3>¿Qué mide el COP?</h3>
+          <p>El COP rastrea cómo el sistema neuromuscular corrige activamente las oscilaciones. Un <strong>mayor movimiento oscilatorio del COP</strong> indica típicamente <strong>menor estabilidad</strong> y mayor riesgo de caídas.</p>
+        </div>
+        <table>
+          <tr>
+            <th>Parámetros clave del COP</th>
+            <th>Importancia clínica</th>
+          </tr>
+          <tr>
+            <td><strong>Longitud de la trayectoria</strong> (<em>Path length</em>)</td>
+            <td>Distancia total recorrida. Un valor mayor indica <strong>más inquietud postural</strong>. Trayectos que superan los 400 mm en 30 s (ojos abiertos) se asocian a un riesgo de caída 75% mayor.</td>
+          </tr>
+          <tr>
+            <td><strong>Velocidad media de oscilación</strong></td>
+            <td>Distancia recorrida por unidad de tiempo (ej. cm/s). Una mayor velocidad se asocia a <strong>peor control postural</strong>.</td>
+          </tr>
+          <tr>
+            <td><strong>Área de oscilación</strong> (<em>Sway area</em>)</td>
+            <td>Área cubierta por el 95% de los puntos del COP. Un aumento se correlaciona con la probabilidad de caídas.</td>
+          </tr>
+          <tr>
+            <td><strong>Desplazamiento mediolateral (ML)</strong></td>
+            <td>Cuánto se desplaza el COP hacia los lados. Un mayor rango ML se asocia a inestabilidad lateral, crítica en caídas.</td>
+          </tr>
+        </table>
+        <div class="subsection">
+          <h3>La democratización de la posturografía</h3>
+          <p>La <strong>Wii Balance Board (WBB)</strong> es un periférico de bajo costo (aprox. 100 USD) que funciona como una mini-plataforma de fuerzas portátil.</p>
+          <div class="grid-2">
+            <div class="card">
+              <h4 style="color:var(--gold);margin-bottom:8px;">✓ Validez y fiabilidad comprobadas</h4>
+              <p>La WBB cuantifica el COP con alta concordancia respecto a plataformas profesionales de laboratorio (coeficientes ICC entre 0,77 y 0,89). Es una herramienta válida para evaluar el balance estático en bipedestación.</p>
+            </div>
+            <div class="card">
+              <h4 style="color:var(--gold);margin-bottom:8px;">✓ Aplicación clínica</h4>
+              <p>Permite realizar pruebas de equilibrio (bipedestación, semitándem, unipodal) en consultas de geriatría, fisioterapia o visitas domiciliarias.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header interactive-toggle" onclick="toggleSection('section2')" tabindex="0" role="button" aria-expanded="true" aria-controls="section2">
+        <div class="section-number">2</div>
+        <div class="section-title">Automatización del análisis con software (BrainBLoX)</div>
+        <span class="expand-icon rotated" id="icon2">▼</span>
+      </div>
+      <div class="collapsible-content active" id="section2">
+        <p>Para convertir la WBB en un instrumento clínico, se requiere software que procese sus datos.</p>
+        <div class="subsection">
+          <h3>BrainBLoX: adquisición y visualización de COP</h3>
+          <p><strong>BrainBLoX</strong> (Brain and Biomechanics Lab in a Box) es un software gratuito desarrollado por la Universidad de Colorado Boulder.</p>
+        </div>
+        <table>
+          <tr>
+            <th>Proceso automatizado</th>
+            <th>Detalle</th>
+          </tr>
+          <tr>
+            <td><strong>Conexión y adquisición</strong></td>
+            <td>Se conecta a la WBB vía Bluetooth y lee continuamente las fuerzas de sus cuatro sensores a una frecuencia de <span class="badge">100 Hz</span></td>
+          </tr>
+          <tr>
+            <td><strong>Cálculo en tiempo real</strong></td>
+            <td>El software calcula al instante la localización del COP (coordenadas X, Y).</td>
+          </tr>
+          <tr>
+            <td><strong>Visualización</strong></td>
+            <td>Muestra gráficamente la trayectoria del COP en tiempo real, útil para evaluación o como <strong>biofeedback</strong> para el paciente (ej.: “mantén la bolita (COP) dentro del círculo”).</td>
+          </tr>
+          <tr>
+            <td><strong>Exportación de datos</strong></td>
+            <td>Los datos crudos de COP vs. tiempo pueden guardarse en archivos <span class="badge">.csv</span> para análisis posterior (ej. longitud de trayectoria, área, velocidad media).</td>
+          </tr>
+        </table>
+        <div class="key-point">
+          <strong>⚡ Utilidad práctica:</strong> BrainBLoX permite obtener un registro digital exacto del equilibrio del paciente, cuantificando objetivamente el desempeño y facilitando la comparación pre y post intervención.
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header interactive-toggle" onclick="toggleSection('section3')" tabindex="0" role="button" aria-expanded="true" aria-controls="section3">
+        <div class="section-number">3</div>
+        <div class="section-title">Interacción y análisis de COP potenciado por IA</div>
+        <span class="expand-icon rotated" id="icon3">▼</span>
+      </div>
+      <div class="collapsible-content active" id="section3">
+        <p>La Inteligencia Artificial (IA) ofrece herramientas para automatizar y potenciar el análisis de los datos biomecánicos del COP, y para generar interpretaciones clínicas.</p>
+        <div class="subsection">
+          <h3>Roles de la IA en la biomecánica</h3>
+          <div class="grid-2">
+            <div class="card">
+              <h4 style="color:var(--gold);">1. Modelado predictivo</h4>
+              <p>Modelos de <em>machine learning</em> entrenan con datos de pacientes para <strong>predecir el riesgo de caídas</strong> con alta precisión <span class="badge">&gt;70% exactitud</span> en algunos estudios.</p>
+            </div>
+            <div class="card">
+              <h4 style="color:var(--gold);">2. Automatización y detección</h4>
+              <p>La IA puede procesar datos crudos del COP de BrainBLoX y <strong>calcular automáticamente métricas relevantes</strong>, compararlas contra valores normativos por edad y generar un informe inmediato.</p>
+            </div>
+          </div>
+          <div class="card" style="margin-top: 12px;">
+            <h4 style="color:var(--gold);">3. Personalización de intervenciones</h4>
+            <p>La IA puede perfilar a cada paciente, indicando la causa específica del riesgo (p. ej., si el patrón de oscilación sugiere debilidad de tobillos), permitiendo <strong>intervenciones de precisión</strong>.</p>
+          </div>
+        </div>
+        <div class="subsection">
+          <h3>Interacción conversacional con IA (Modelos GPT)</h3>
+          <p>Los <strong>Modelos de Lenguaje Grande</strong> (tipo GPT) como “BiomechGPT” representan el futuro de la interacción profesional con resultados de COP.</p>
+          <ul>
+            <li><strong>Interpretación narrativa:</strong> traducen medidas biomecánicas a informes claros para profesionales o pacientes.</li>
+            <li><strong>Asesoramiento clínico:</strong> permiten consultas del tipo “¿hay indicios de riesgo de caída?” con respuestas fundamentadas.</li>
+          </ul>
+          <div class="highlight-box">
+            <strong>💡 Ejemplo:</strong> “El paciente presenta oscilaciones posturales aumentadas (área de sway 50% mayor a lo esperado), indicando inestabilidad en bipedestación. <strong>Se recomienda entrenamiento de equilibrio y revisión de medicación sedante</strong>.”
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header interactive-toggle" onclick="toggleSection('section4')" tabindex="0" role="button" aria-expanded="true" aria-controls="section4">
+        <div class="section-number">4</div>
+        <div class="section-title">Desafíos éticos y profesionales</div>
+        <span class="expand-icon rotated" id="icon4">▼</span>
+      </div>
+      <div class="collapsible-content active" id="section4">
+        <div class="key-point">
+          <strong>⚠️ La IA es un asistente digital, no un reemplazo del profesional.</strong> Su implementación requiere cautela.
+        </div>
+        <table>
+          <tr>
+            <th>Desafío clave</th>
+            <th>Implicación profesional</th>
+          </tr>
+          <tr>
+            <td><strong>Seguridad y veracidad</strong></td>
+            <td>Supervisar la salida de la IA para evitar “alucinaciones” (afirmaciones clínicamente incorrectas).</td>
+          </tr>
+          <tr>
+            <td><strong>Explicabilidad (XAI)</strong></td>
+            <td>Conocer <strong>por qué</strong> la IA emite un juicio; que el modelo indique variables con mayor peso (p. ej., “TUG 18 s + sway lateral excesivo”).</td>
+          </tr>
+          <tr>
+            <td><strong>Sesgos y equidad</strong></td>
+            <td>Evaluar desempeño en <strong>subgrupos poblacionales</strong> para evitar edadismo o sesgos de género/etnia.</td>
+          </tr>
+          <tr>
+            <td><strong>Control humano</strong></td>
+            <td>Las decisiones clínicas recaen en el profesional. La IA <strong>aporta datos para la decisión</strong>.</td>
+          </tr>
+        </table>
+        <div class="subsection">
+          <h3>Futuro de la biomecánica e IA</h3>
+          <ul>
+            <li>Monitoreo de estabilidad <strong>24/7</strong> en el hogar.</li>
+            <li>Asistentes virtuales que guían ejercicios con visión artificial.</li>
+            <li>Documentación clínica automatizada.</li>
+          </ul>
+          <div class="highlight-box">
+            <p><strong>La IA promete análisis más preciso, rápido y personalizado para la prevención de caídas.</strong></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer" role="contentinfo">
+      <div class="brand">Posturografía Accesible + IA</div>
+      <div class="author-line">Infografía web creada por <strong>Italo Campos Montenegro</strong> — Kinesiólogo especialista en Neurorehabilitación.</div>
+      <div style="margin-top:6px;color:#666">Una herramienta biomecánica cuantitativa al alcance de profesionales de la salud.</div>
+    </footer>
+  </div>
+
+  <script>
+    function toggleSection(sectionId){
+      const content = document.getElementById(sectionId);
+      const icon = document.getElementById('icon' + sectionId.charAt(sectionId.length - 1));
+      const header = icon && icon.parentElement;
+      const isActive = content.classList.toggle('active');
+      if(icon) icon.classList.toggle('rotated');
+      if(header) header.setAttribute('aria-expanded', isActive ? 'true' : 'false');
+    }
+    // Accesibilidad: Enter/Espacio en headers
+    document.addEventListener('keydown', (e)=>{
+      const target = e.target;
+      if(target.classList && target.classList.contains('interactive-toggle')){
+        if(e.key === 'Enter' || e.key === ' '){
+          e.preventDefault();
+          const id = target.getAttribute('onclick').match(/'([^']+)'/)[1];
+          toggleSection(id);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
